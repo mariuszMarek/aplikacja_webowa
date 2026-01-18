@@ -1,0 +1,43 @@
+body {
+    background-color: blueviolet;
+}
+#plansza {
+    background-color: blanchedalmond;
+    font-family: 'Courier New', Courier, monospace;
+    padding-bottom: 20px;
+}
+h1 {
+    text-align: center;
+    font-size: 44px;
+}
+table {
+    border-collapse: collapse;
+    background-color: darkgray;
+    margin: auto;
+}
+
+td {
+    width: 80px;
+    height: 80px;
+    border: 2px solid black;
+    font-size: 48px;
+    text-align: center;
+    vertical-align: middle;    
+}
+#obrazek{
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 25vh; 
+}
+#zegar{
+    background-color: cyan;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+button{
+    width: 99%;
+    height: 99%;
+    font-size: inherit;
+}

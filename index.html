@@ -1,0 +1,82 @@
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Praca zaliczeniowa O&X Mariusz Olszewski</title>
+  <link rel="icon" href="grafiki\yinyang.png" type="image\png" />
+
+  <script>
+    let aktualnyZnak = "X";
+    let aktualnyGracz = "";
+    let kolorZnaku = "red";
+    let licznikKlikow = 0;
+
+    function aktualnyCzas(testk = "") {
+      const aktualnyCzas = new Date();
+      const godzina = aktualnyCzas.getHours().toString().padStart(2, "0");
+      const minuty = aktualnyCzas.getMinutes().toString().padStart(2, "0");
+      const sekundy = aktualnyCzas.getSeconds().toString().padStart(2, "0");
+
+      document.getElementById(
+        "zegar"
+      ).textContent = `${testk} ${godzina}:${minuty}:${sekundy}`;      
+    }
+    function wezImiona() {
+      alert("Teraz podasz 2 imiona, jedno gracza X drugie grazca O");
+      const gracz1 = prompt("Imie gracza X");
+      const gracz2 = prompt("Imie gracza O");
+      const imie = gracz1 + " " + gracz2;
+      const katObrotu = imie.length * 10;
+      obrazek = document.getElementById("obrazek");
+      if (obrazek) {
+        console.log(obrazek);
+        obrazek.style.transform = `rotate(${katObrotu}deg)`;
+      }
+      document.getElementById("imie").textContent = imie;
+      aktualnyCzas("Czas zaladowania strony");
+    }
+    function danyKlik(kliknietyElement) {
+      kliknietyElement.textContent = aktualnyZnak;
+      kliknietyElement.disabled = true;
+
+      if (aktualnyZnak == "X") {
+        kolorZnaku = "red";
+        aktualnyZnak = "O";
+      } else {
+        kolorZnaku = "green";
+        aktualnyZnak = "X";
+      }
+      kliknietyElement.style.color = kolorZnaku;
+      kliknietyElement.style.backgroundColor = "white";
+      licznikKlikow++;
+      if (licznikKlikow > 8) {
+        alert("Wszystkie ruchy zostaly wyczerpane");
+        aktualnyCzas("Koniec gry o:");
+      }
+    }
+  </script>
+</head>
+
+<body onload="wezImiona()">
+  <img src="grafiki\yinyang.png" id="obrazek" />
+  <div id="plansza">
+    <h1>Hej, <span id="imie"></span></h1>
+    <table>
+      <script>
+        for (let i = 0; i < 3; i++) {
+          document.write(`<tr id="wiersz-${i}">`);
+          for (let j = 0; j < 3; j++) {
+            const idKomorki = `${i}_${j}`;
+            // document.write(`<td id="${idKomorki}" onclick="danyKlik(this)"> </td>`);
+            document.write(`<td id="komorka_${idKomorki}">`);
+            document.write(
+              `<button id="${idKomorki}" onclick="danyKlik(this)"></button>`
+            );
+            document.write("</td>");
+          }
+          document.write("</tr>");
+        }
+      </script>
+    </table>
+  </div>
+  <div id="zegar"></div>
+</body>
